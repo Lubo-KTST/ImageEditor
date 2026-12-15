@@ -1,13 +1,13 @@
-#pragma once
+﻿#pragma once
 #include <cstdint>
 
 namespace NetProtocol {
 
-    constexpr uint32_t magicNumber = 800564; //moyat fn :)
+    constexpr uint32_t magicNumber = 800564; //моят фн :)
     constexpr uint16_t defaultPort = 8080;
 
 
-    //protiv buffer overflow
+    //против buffer overflow
     constexpr uint32_t MAX_IMAGE_DIMENSION = 10000;
     constexpr uint32_t MAX_PAYLOAD_SIZE = 100 * 1024 * 1024; //max 100 MB
     constexpr uint8_t  MAX_THREADS = 32;
@@ -19,7 +19,7 @@ namespace NetProtocol {
         FILTER_GAUSS = 2,
         FILTER_EDGE_DETECTION = 3,
         FILTER_INVERT = 4,
-        LAST_FILTER //dobavyam predi tova, za da raboti proverkata
+        LAST_FILTER
     };
 
     enum ResponseStatus : uint8_t {
