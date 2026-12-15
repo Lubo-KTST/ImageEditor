@@ -1,0 +1,20 @@
+# Visual Studio cache and user settings
+.vs/
+*.user
+*.suo
+
+# Build folders and compiled binaries
+x64/
+x86/
+Debug/
+Release/
+*.exe
+*.obj
+*.ilk
+*.pdb
+*.ipch
+
+# Игнориране на всички изображения, освен test.png
+*.jpg
+*.png
+!**/test.png
