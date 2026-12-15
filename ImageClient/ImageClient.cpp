@@ -92,7 +92,12 @@ SOCKET connectWithRetry(const std::string& serverIp, uint16_t port, int maxRetri
 
         // Задаваме таймаут от 30 секунди (30 000 ms) за четене и писане по сокета
         // (изискване за надеждност от Секция 5, т. 2)
-        DWORD timeoutMs = 30000;
+        //DWORD timeoutMs = 30000;
+#ifdef _DEBUG
+        DWORD timeoutMs = 3600000; // 1 час при дебъгване
+#else
+        DWORD timeoutMs = 30000;   // 30 сек в Release
+#endif
         setsockopt(clientSocket, SOL_SOCKET, SO_RCVTIMEO, reinterpret_cast<const char*>(&timeoutMs), sizeof(timeoutMs));
         setsockopt(clientSocket, SOL_SOCKET, SO_SNDTIMEO, reinterpret_cast<const char*>(&timeoutMs), sizeof(timeoutMs));
 
@@ -265,12 +270,9 @@ int main(int argc, char* argv[]) {
         std::cout << "Enter input image path (or type 'exit' to quit): ";
         std::getline(std::cin, inputImagePath);
 
-        if (inputImagePath == "exit" || inputImagePath == "quit") {
-            break;
-        }
-        if (inputImagePath.empty()) {
-            continue;
-        }
+        if (inputImagePath == "exit") break;
+
+        if (inputImagePath.empty()) continue;
 
         int filterChoice = 0;
         std::cout << "\nAvailable filters:\n"
