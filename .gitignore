@@ -18,3 +18,4 @@ Release/
 *.jpg
 *.png
 !**/test.png
+!**/test.jpg
