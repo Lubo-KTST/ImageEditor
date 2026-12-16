@@ -19,3 +19,5 @@ Release/
 *.png
 !**/test.png
 !**/TEST.jpg
+!**/4k.jpg
+!**/fullHD.jpg
